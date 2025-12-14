@@ -1,0 +1,95 @@
+{
+  "properties": [
+    {
+      "name": "easy-ai.enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用AI功能",
+      "defaultValue": true
+    },
+    {
+      "name": "easy-ai.platform",
+      "type": "java.lang.String",
+      "description": "AI平台类型：OPENAI/VOLCANO_ARK",
+      "defaultValue": "OPENAI"
+    },
+    {
+      "name": "easy-ai.openai.api-key",
+      "type": "java.lang.String",
+      "description": "OpenAI API密钥"
+    },
+    {
+      "name": "easy-ai.openai.base-url",
+      "type": "java.lang.String",
+      "description": "OpenAI接口地址",
+      "defaultValue": "https://api.openai.com/v1"
+    },
+    {
+      "name": "easy-ai.openai.model",
+      "type": "java.lang.String",
+      "description": "OpenAI模型名称",
+      "defaultValue": "gpt-3.5-turbo"
+    },
+    {
+      "name": "easy-ai.openai.temperature",
+      "type": "java.lang.Double",
+      "description": "OpenAI温度参数",
+      "defaultValue": 0.7
+    },
+    {
+      "name": "easy-ai.openai.max-tokens",
+      "type": "java.lang.Integer",
+      "description": "OpenAI最大令牌数",
+      "defaultValue": 2048
+    },
+    {
+      "name": "easy-ai.volcano-ark.api-key",
+      "type": "java.lang.String",
+      "description": "火山方舟API密钥"
+    },
+    {
+      "name": "easy-ai.volcano-ark.base-url",
+      "type": "java.lang.String",
+      "description": "火山方舟完整接口地址（需以/chat/completions结尾）",
+      "defaultValue": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+    },
+    {
+      "name": "easy-ai.volcano-ark.model",
+      "type": "java.lang.String",
+      "description": "火山方舟模型名称",
+      "defaultValue": "volcano-ark-default"
+    },
+    {
+      "name": "easy-ai.volcano-ark.temperature",
+      "type": "java.lang.Double",
+      "description": "火山方舟温度参数",
+      "defaultValue": 0.7
+    },
+    {
+      "name": "easy-ai.volcano-ark.max-tokens",
+      "type": "java.lang.Integer",
+      "description": "火山方舟最大令牌数",
+      "defaultValue": 2048
+    },
+    {
+      "name": "easy-ai.volcano-ark.timeout",
+      "type": "java.lang.Integer",
+      "description": "火山方舟请求超时时间（秒）",
+      "defaultValue": 30
+    }
+  ],
+  "hints": [
+    {
+      "name": "easy-ai.platform",
+      "values": [
+        {
+          "value": "OPENAI",
+          "description": "使用OpenAI平台"
+        },
+        {
+          "value": "VOLCANO_ARK",
+          "description": "使用火山方舟平台"
+        }
+      ]
+    }
+  ]
+}

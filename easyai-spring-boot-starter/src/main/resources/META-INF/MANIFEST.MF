@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: com.gitee.lishier_shier.easyai.EasyaiSpringBootStarterApplic
+ ation
+
