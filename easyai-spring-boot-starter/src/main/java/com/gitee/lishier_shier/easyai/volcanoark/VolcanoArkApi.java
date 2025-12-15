@@ -42,13 +42,13 @@ public class VolcanoArkApi {
     }
 
     /**
-     * 非流式调用（入参为官方SDK的ChatCompletionRequest）
+     * 非流式调用
      */
     public ChatCompletionResult chatCompletion(ChatCompletionRequest request) {
         try {
-            // 构建最终请求（补充默认值+对齐官方配置）
+            // 构建最终请求
             ChatCompletionRequest finalRequest = buildFinalRequest(request, false);
-            // 调用官方非流式接口（和官方示例一致）
+            // 调用官方非流式接口
             ChatCompletionResult response = arkService.createChatCompletion(finalRequest);
             log.info("火山方舟非流式调用成功，模型：{}", response.getModel());
             return response;
@@ -59,7 +59,7 @@ public class VolcanoArkApi {
     }
 
     /**
-     * 流式调用（兼容SDK版本 + 统一异常）
+     * 流式调用
      */
     public Flowable<ChatCompletionChunk> streamChatCompletion(ChatCompletionRequest request) {
         try {
@@ -67,22 +67,19 @@ public class VolcanoArkApi {
                     .doOnError(throwable -> {
                         log.error("流式SDK调用异常", throwable);
                     })
-                    // 补充：异常时返回空Flowable，避免上游抛异常导致NPE
                     .onErrorReturn(throwable -> {
                         log.error("SDK流式调用异常，返回空分块", throwable);
-                        // 创建空的ChatCompletionChunk，避免下游NPE
                         com.volcengine.ark.runtime.model.completion.chat.ChatCompletionChunk emptyChunk = new com.volcengine.ark.runtime.model.completion.chat.ChatCompletionChunk();
                         emptyChunk.setChoices(new ArrayList<>());
                         return emptyChunk;
                     });
         } catch (Exception e) {
             log.error("流式请求初始化异常", e);
-            // 异常时返回空Flowable，而非error Flowable
             return io.reactivex.Flowable.empty();
         }
     }
     /**
-     * 构建最终请求参数（兼容深度思考模型）
+     * 构建最终请求参数
      */
     private ChatCompletionRequest buildFinalRequest(ChatCompletionRequest request, boolean stream) {
         return ChatCompletionRequest.builder()
@@ -91,13 +88,13 @@ public class VolcanoArkApi {
                 .temperature(request.getTemperature() == null ? properties.getTemperature().floatValue() : request.getTemperature())
                 .maxTokens(request.getMaxTokens() == null ? properties.getMaxTokens() : request.getMaxTokens())
                 .stream(stream)
-                // 深度思考模型专属配置（可选）
+                // 深度思考模型专属配置
 //                .topP(properties.getTopP() == null ? 0.9f : properties.getTopP().floatValue())
                 .build();
     }
 
     /**
-     * Spring AI Message → 官方ChatMessage（支持思维链解析）
+     * Spring AI Message → 官方ChatMessage
      */
     public List<ChatMessage> convertToSdkMessages(List<Message> springAiMessages) {
         List<ChatMessage> messages = new ArrayList<>();
@@ -118,7 +115,7 @@ public class VolcanoArkApi {
     }
 
     /**
-     * 统一异常封装（复用AiExceptionUtils）
+     * 统一异常封装
      */
     private RuntimeException wrapVolcanoException(Exception e) {
         String msg = e.getMessage() == null ? "" : e.getMessage();
