@@ -34,6 +34,23 @@ public class DefaultEasyAiClient implements EasyAiClient {
                 .content();
     }
 
+    @Override
+    public Flux<String> chatStream(String question) {
+        return chatClient.prompt()
+                .user(question)
+                .stream()
+                .content();
+    }
+
+    @Override
+    public Flux<String> chatStream(String systemPrompt, String userMessage) {
+        return chatClient.prompt()
+                .system(systemPrompt)
+                .user(userMessage)
+                .stream()
+                .content();
+    }
+
 
     @Override
     public ChatClient getChatClient() {

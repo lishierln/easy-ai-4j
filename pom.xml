@@ -5,7 +5,7 @@
 
     <groupId>com.gitee.lishier</groupId>
     <artifactId>easy-ai-4j</artifactId>
-    <version>1.0.10</version>
+    <version>1.1.1</version>
     <name>easy-ai-4j</name>
 
     <modules>

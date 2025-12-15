@@ -30,6 +30,21 @@ public interface EasyAiClient {
     String chat(String systemPrompt, String userMessage);
 
     /**
+     * 流式响应
+     * @param question 用户问题
+     * @return AI 回答
+     */
+     Flux<String> chatStream(String question);
+
+    /**
+     * 带系统提示的流式响应
+     * @param systemPrompt 系统提示
+     * @param userMessage 用户消息
+     * @return AI 回答
+     */
+    Flux<String> chatStream(String systemPrompt, String userMessage);
+
+    /**
      * 获取原始 ChatClient（供高级用户使用）
      */
     ChatClient getChatClient();
