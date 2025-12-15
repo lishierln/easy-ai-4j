@@ -26,8 +26,13 @@ Have you ever been troubled by:
 *   **🔌 Open Architecture**: Modular design with clear adapter interfaces for easily extending support to any new model.
 
 ## 📦 Quick Start
+### 1. Import jar to local Maven repository.
+```shell
+mvn install:install-file -Dfile=【JAR file path】-DgroupId=com.gitee.lishier -DartifactId=easyai
+spring-boot-starter -Dversion=【version】 -Dpacking=jar -DgeneratePom=true
+```
 
-### 1. Add Dependency
+### 2. Add Dependency
 
 Introduce `easyai-spring-boot-starter` into your Spring Boot project:
 
@@ -38,7 +43,7 @@ Introduce `easyai-spring-boot-starter` into your Spring Boot project:
     <version>1.1.1</version>
 </dependency>
 ```
-## Configure Model Keys
+## 3. Configure Model Keys
 Choose and configure a platform in application.yml:
 
 ```yaml
@@ -58,7 +63,7 @@ easy-ai:
     base-url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
     model: doubao-1-5-pro-32k-250115
 ```
-## Inject and Use
+## 4. Inject and Use
 Directly inject and call EasyAiClient in your Service or Controller:
 ```java
 import com.gitee.lishier_shier.easyai.client.EasyAiClient;
@@ -148,7 +153,12 @@ For related needs, please contact the project maintainer via Gitee private messa
 *   **🔌 开放架构**：模块化设计，提供清晰的适配器接口，轻松扩展支持任何新模型。
 
 ## 📦 快速开始
-1. 添加依赖
+### 1. 导入jar包到本地maven仓库
+```shell
+mvn install:install-file -Dfile=【jar包路径】-DgroupId=com.gitee.lishier -DartifactId=easyai
+spring-boot-starter -Dversion=【版本号】 -Dpacking=jar -DgeneratePom=true
+```
+### 2. 添加依赖
    在您的 Spring Boot 项目中引入 easyai-spring-boot-starter：
 
 ```xml
@@ -158,7 +168,7 @@ For related needs, please contact the project maintainer via Gitee private messa
 <version>1.1.1</version>
 </dependency>
 ```
-2. 配置模型密钥
+### 3. 配置模型密钥
    在 application.yml 中，选择并配置一个平台：
 
 ```yaml
@@ -178,7 +188,7 @@ api-key: your-api-key-here
 base-url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
 model: doubao-1-5-pro-32k-250115
 ```
-3. 注入并使用
+### 4. 注入并使用
    在您的 Service 或 Controller 中，直接注入 EasyAiClient 并调用：
 
 ```java
